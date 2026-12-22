@@ -1,0 +1,6 @@
+Model: MoveNet Lightning + dense neural network
+Validation accuracy: 90.00%
+Validation loss: 0.3451
+Confusion matrix (rows actual, columns predicted; standing, walking):
+[[17  3]
+ [ 1 19]]

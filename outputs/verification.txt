@@ -1,0 +1,24 @@
+Build verification (updated inference)
+-------------------------------------
+Python 3.12 / TensorFlow 2.16.1 / Keras 3.3.3 / OpenCV 4.10.0.84 (Linux CPU)
+Training model and dataset unchanged: 80 train + 20 validation images per class.
+Validation: 36/40 correct (90%) for the original ANN on labelled still images.
+This is model/epoch selection validation, NOT independent test accuracy.
+Motion checks are heuristic inference logic and were adjusted using the two
+supplied walking videos; these are not independent benchmark results.
+
+Observed frame predictions (not manually scored accuracy):
+Video                 Standing  Walking  Checking motion  No clear pose
+Sunset (original)          174        3                0              0
+Sunset (updated)             0      165               12              0
+Doctor (original)          240        0                0             60
+Doctor (updated)            15      213               12             60
+Original demo (updated)      0      107               12              1
+Stationary smoke test       38        0               12              0
+
+The stationary smoke test used a repeated validation photo, NOT actual footage.
+Both supplied walking clips were decoded and annotated end to end.
+The doctor becomes occluded and leaves the frame; no-pose frames are expected.
+The original demo is not a reliable benchmark of a standing-to-walking transition.
+Native Windows display and physical webcam remain untested here.
+Dataset collection was previously tested with a separate recorded-video clip.
